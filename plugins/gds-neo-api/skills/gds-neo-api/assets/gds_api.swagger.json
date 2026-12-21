@@ -122,13 +122,13 @@
             }
           },
           "4xx": {
-            "description": "",
+            "description": "<div class=\"gds-codes\">\n\n| HTTP STATUS CODE | error_code |\n| --- | --- |\n| 400 | [`VALIDATION_FAILED`](#err-VALIDATION_FAILED)<br>[`INVALID_ARGUMENT`](#err-INVALID_ARGUMENT) |\n| 401 | [`UNAUTHENTICATED`](#err-UNAUTHENTICATED)<br>[`API_KEY_INVALID`](#err-API_KEY_INVALID) |\n\n</div>",
             "schema": {
               "$ref": "#/definitions/ErrorResponse"
             }
           },
           "5xx": {
-            "description": "",
+            "description": "<div class=\"gds-codes\">\n\n| HTTP STATUS CODE | error_code |\n| --- | --- |\n| 500 | [`INTERNAL`](#err-INTERNAL) |\n| 503 | [`UNAVAILABLE`](#err-UNAVAILABLE) |\n| 504 | [`DEADLINE_EXCEEDED`](#err-DEADLINE_EXCEEDED) |\n\n</div>",
             "schema": {
               "$ref": "#/definitions/ErrorResponse"
             }
@@ -807,13 +807,13 @@
             }
           },
           "4xx": {
-            "description": "",
+            "description": "<div class=\"gds-codes\">\n\n| HTTP STATUS CODE | error_code |\n| --- | --- |\n| 400 | [`VALIDATION_FAILED`](#err-VALIDATION_FAILED)<br>[`INVALID_ARGUMENT`](#err-INVALID_ARGUMENT) |\n| 401 | [`UNAUTHENTICATED`](#err-UNAUTHENTICATED)<br>[`API_KEY_INVALID`](#err-API_KEY_INVALID) |\n| 403 | [`ACTIVITY_NOT_VISIBLE`](#err-ACTIVITY_NOT_VISIBLE)<br>[`SUPPLIER_NOT_CONTRACTED`](#err-SUPPLIER_NOT_CONTRACTED) |\n| 404 | [`ACTIVITY_NOT_FOUND`](#err-ACTIVITY_NOT_FOUND) |\n\n</div>",
             "schema": {
               "$ref": "#/definitions/ErrorResponse"
             }
           },
           "5xx": {
-            "description": "",
+            "description": "<div class=\"gds-codes\">\n\n| HTTP STATUS CODE | error_code |\n| --- | --- |\n| 500 | [`INTERNAL`](#err-INTERNAL) |\n| 503 | [`UNAVAILABLE`](#err-UNAVAILABLE) |\n| 504 | [`DEADLINE_EXCEEDED`](#err-DEADLINE_EXCEEDED) |\n\n</div>",
             "schema": {
               "$ref": "#/definitions/ErrorResponse"
             }
@@ -5386,6 +5386,27 @@
         "id"
       ]
     },
+    "PlanUnitItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "EggKAggSEgIIQQ==",
+          "description": "Unit ID: the same value as `plan_unit_items[].id` in StartBooking and `plan_unit_id` in the GetActivityDetail response."
+        },
+        "unit_title": {
+          "type": "string",
+          "example": "大人 (18-65歳)",
+          "description": "The name of the unit in the traveler's language (the `language_code` sent in StartBooking)."
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "example": 1,
+          "description": "The quantity of this unit ordered for the booking."
+        }
+      }
+    },
     "Prices": {
       "type": "object",
       "properties": {
@@ -5795,11 +5816,11 @@
           "type": "array",
           "example": [
             {
-              "id": "LINKTIVITY-1QCOC-1-1",
+              "id": "EggKAggSEgIIQQ==",
               "count": 2
             },
             {
-              "id": "LINKTIVITY-1QCOC-1-2",
+              "id": "CAMSBgoAEgIIEg==",
               "count": 1
             }
           ],
@@ -6849,7 +6870,27 @@
           "type": "string",
           "format": "int64",
           "example": "2",
-          "description": "The total quantity of units ordered for the booking."
+          "description": "The total quantity of units ordered for the booking. Equals the sum of `plan_unit_items[].count`."
+        },
+        "plan_unit_items": {
+          "type": "array",
+          "example": [
+            {
+              "id": "EggKAggSEgIIQQ==",
+              "unit_title": "大人 (18-65歳)",
+              "count": 1
+            },
+            {
+              "id": "CAMSBgoAEgIIEg==",
+              "unit_title": "子供 (0-18歳)",
+              "count": 1
+            }
+          ],
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/PlanUnitItem"
+          },
+          "description": "The units ordered for the booking and the quantity of each, as recorded when the booking was made. Only units with a quantity greater than 0 are listed, in the order the units are defined in the plan. For a bundle parent booking these are the units of the bundle plan that was ordered; a bundle child booking lists the units of its own plan."
         },
         "participant_first_name": {
           "type": "string",
