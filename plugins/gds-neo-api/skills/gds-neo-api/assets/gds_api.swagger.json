@@ -5073,7 +5073,7 @@
         },
         "participant_email_address": {
           "type": "string",
-          "example": "xihe.liu@linktivity.co.jp",
+          "example": "san.zhang@example.com",
           "description": "Email address of the participant."
         },
         "agent_booking_id": {
@@ -6035,11 +6035,11 @@
             "first_name": "San",
             "last_name": "Zhang",
             "booking_representative_fields": {
-              "participant_email_address": "xihe.liu@linktivity.co.jp",
+              "participant_email_address": "san.zhang@example.com",
               "hotel_name": "ミレニアム 三井ガーデンホテル",
               "hotel_address": "〒104-0061 東京都中央區銀座5-11-1",
-              "hotel_reservation_last_name": "Liu",
-              "hotel_reservation_first_name": "Xihe",
+              "hotel_reservation_last_name": "Zhang",
+              "hotel_reservation_first_name": "San",
               "hotel_tel": "090-5564-9487",
               "arrival_date": "2026-08-11",
               "arrival_time": "02:02",
@@ -6047,7 +6047,7 @@
               "departure_date": "2026-08-13",
               "departure_time": "00:02",
               "departure_flight_number": "CI221",
-              "destination_email": "xihe.liu@linktivity.co.jp",
+              "destination_email": "san.zhang@example.com",
               "destination_tel": "090-5564-9487",
               "participant_resident_region": "CHN",
               "participant_language": "SIMPLIFIED_CHINESE"
@@ -7162,12 +7162,12 @@
         },
         "participant_email_address": {
           "type": "string",
-          "example": "guest@linktivity.co.jp",
+          "example": "taro.yamada@example.com",
           "description": "Email address of the participant."
         },
         "destination_email": {
           "type": "string",
-          "example": "guest@linktivity.co.jp",
+          "example": "taro.yamada@example.com",
           "description": "Destination email address for booking-related notifications."
         }
       },
